@@ -189,6 +189,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(800, 32)" class="key keypos-12">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>
 <text x="0" y="0" class="key tap">⌫</text>
+<text x="0" y="28" class="key hold">⌘</text>
 </g>
 <g transform="translate(40, 96)" class="key keypos-13">
 <rect rx="6" ry="6" x="-38" y="-30" width="76" height="60" class="key"/>
@@ -316,6 +317,7 @@ path.combo { stroke: #7f7f7f; }
 <g transform="translate(328, 224)" class="key keypos-41">
 <rect rx="6" ry="6" x="-54" y="-30" width="108" height="60" class="key"/>
 <text x="0" y="0" class="key tap">⌫</text>
+<text x="0" y="28" class="key hold">⌘</text>
 </g>
 <g transform="translate(472, 224)" class="key keypos-42">
 <rect rx="6" ry="6" x="-86" y="-30" width="172" height="60" class="key"/>

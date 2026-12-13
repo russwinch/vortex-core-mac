@@ -94,6 +94,10 @@ Backspace tapped, then held: keeps deleting
 d:bspc t:40 u:bspc t:60 d:bspc t:400 u:bspc
 +BSpace -BSpace +BSpace -BSpace
 
+Left space held, then C: Cmd+C
+d:bspc t:300 d:c t:40 u:c t:30 u:bspc
++LGui +C -C -LGui
+
 D held, then Backspace: Cmd+Backspace
 d:d t:100 d:bspc t:50 u:bspc t:50 u:d
 +LGui +BSpace -BSpace -LGui

@@ -23,8 +23,8 @@ how to install, change and apply it. Keep its tables in step with `keymap.kbd`.
 The keymap it follows is `config/keymap.dtsi` in russwinch/zmk-config (a ZMK
 keymap, its Mac layer). Nothing keeps the two in step: if asked to match the
 splits, compare them key by key. Its `hml`/`hmr`, `ts` and Raise's `&lt` are
-`hrm`, `sft` and `rai` here. There is no Cmd on Backspace's hold (the left
-space and top right both send Backspace, and look the same). Left out on purpose: its Windows and
+`hrm`, `sft` and `rai` here. Top right has Cmd on its hold too (it and the
+left space both send Backspace, and look the same). Left out on purpose: its Windows and
 Config layers.
 
 ## The keyboard

@@ -7,7 +7,7 @@
 ;; / is on the key right of "." (right Shift). The thumbs, left to right:
 ;;
 ;;   Esc/Lower        just left of the spaces (sends left Ctrl)
-;;   Backspace        left space (so does the top right key)
+;;   Backspace/Cmd    left space (so does the top right key)
 ;;   Space/Shift      right space
 ;;   Enter/Raise      just right of the spaces (sends right Cmd)
 ;;
@@ -69,6 +69,9 @@
   low (tap-hold-press 0 150 esc (multi
         (layer-while-held lower)
         (on-release release-virtualkey appcmd)))
+  ;; bsp: Cmd only after 250 ms, so Backspace rolled into a letter is still both;
+  ;; tap, then hold, to keep deleting
+  bsp (tap-hold 199 250 bspc lmet)
   sft (tap-hold-release 175 200 spc rsft)
   rai (tap-hold-press 0 150 ret (layer-while-held raise))
 
@@ -82,7 +85,7 @@
 
 ;; Mac: QWERTY, home-row mods Ctrl Alt Cmd Shift | Shift Cmd Alt Ctrl
 (deflayer base
-  esc        q          w          e          r          t          y          u          i          o          p          del        bspc
+  esc        q          w          e          r          t          y          u          i          o          p          del        @bsp
   tab        @ha        @hs        @hd        @hf        g          h          @hj        @hk        @hl        @h;        @ent
   lsft       z          x          c          v          b          n          m          ,          .          /
              mute       lmet       @low                  @sft                  @rai       vold                  volu

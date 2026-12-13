@@ -89,7 +89,7 @@ In `keymap.kbd`, in milliseconds:
 | Key | Tap | Hold |
 | --- | --- | --- |
 | just left of the spaces | Esc | Lower |
-| left space; top right | Backspace | |
+| left space; top right | Backspace; tap, then hold, to keep deleting | Cmd |
 | right space | Space | Shift |
 | just right of the spaces | Enter | Raise |
 | top left | Esc | |
