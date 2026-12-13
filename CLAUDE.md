@@ -13,7 +13,10 @@ how to install, change and apply it. Keep its tables in step with `keymap.kbd`.
    `python3 test/run.py d:d t:100 d:l t:50 u:l u:d` prints what the Mac gets.
 3. `./vortex apply` (no password) checks it and puts it on this Mac. Then ask
    the user to try it: how it feels can't be simulated.
-4. When they're happy, commit on `main` and push, titled with what changes on
+4. `./vortex draw` redraws `picture/keymap.svg`; commit it with the keymap. A new
+   shortcut can have a name in `NAMES` (`picture/draw.py`). The "Draw keymap"
+   workflow redraws it if that was missed, and commits: `git pull --rebase`.
+5. When they're happy, commit on `main` and push, titled with what changes on
    the keyboard ("Tab on Raise and Q"). The other Mac takes it with
    `./vortex update`. No pull requests.
 

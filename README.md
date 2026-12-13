@@ -5,6 +5,11 @@ Makes a Vortex Core (the 47-key one) type like my
 layers on the thumbs. [kanata](https://github.com/jtroo/kanata) does it on the
 Mac. Nothing is flashed to the keyboard, and other keyboards are left alone.
 
+![Every layer](picture/keymap.svg)
+
+The small word or symbol is what a key does held. Red: the key held to be on
+that layer. ▽: as on the first layer. Dashed: keys the Mac can't see.
+
 ## Set up a Mac
 
     git clone https://github.com/russwinch/vortex-core-mac.git
@@ -36,12 +41,16 @@ keyboard. No password is needed for any of these:
   applied, in about 10 seconds.
 - **Ask Claude:** run `claude` in this folder and say what you want changed
   ("put Tab on Raise and Q").
+- **See it:** `./vortex draw` draws the picture above from the file as it is now.
 - **Undo:** `git checkout keymap.kbd`, then `./vortex apply`.
 
 When it's right, save it and bring the other Mac up to date:
 
     git commit -am "Tab on Raise and Q" && git push     # on this Mac
     ./vortex update                                     # on the other
+
+GitHub redraws the picture after a push that changes the keymap, and commits it
+(so `git pull --rebase` if a later push is refused).
 
 ### How to write a key
 

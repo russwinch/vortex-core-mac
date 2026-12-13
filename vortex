@@ -181,6 +181,7 @@ case "${1:-}" in
   update) git pull --ff-only && exec ./vortex apply;;
   restart) installed; touch "$CONF"; sleep 4; status;;
   status) status;;
+  draw) python3 picture/draw.py && open -a Safari picture/keymap.svg;;
   test) exec python3 test/run.py;;
   uninstall) uninstall;;
   *) cat <<'H'
@@ -189,6 +190,7 @@ case "${1:-}" in
 ./vortex apply       check keymap.kbd and start using it
 ./vortex watch       apply it each time it is saved
 ./vortex update      fetch the latest keymap from GitHub and apply it
+./vortex draw        draw keymap.kbd and show the picture (needs uv)
 ./vortex test        try the keymap without the keyboard (needs Rust)
 ./vortex status      is it running, and if not, why
 ./vortex restart     if it stops working, e.g. after the Mac has slept

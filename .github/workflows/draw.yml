@@ -1,0 +1,35 @@
+# Redraws the README's picture when the keymap changes, and commits it. Pushes
+# made with GITHUB_TOKEN start no other workflows, so this can't loop.
+name: Draw keymap
+
+on:
+  push:
+    branches: [main]
+    paths: ["keymap.kbd", "picture/draw.py", ".github/workflows/draw.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draw-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install keymap-drawer==0.23.0
+      - run: python picture/draw.py
+      - name: Commit if changed
+        run: |
+          git add picture/keymap.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw keymap picture"
+          git push
