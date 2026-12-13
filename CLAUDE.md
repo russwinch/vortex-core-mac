@@ -38,12 +38,16 @@ Config layers.
   Cmd, right Alt, nothing, right Ctrl. Row above, right of `.`: right Shift,
   nothing. Some of that was programmed into it earlier.
 - The silent three are Fn, Pn and Fn1, handled inside the keyboard. No software
-  on the Mac can see them. By Vortex's newer manual Fn is the one left of the
-  spaces, where Esc/Lower should be. Fn or Pn (only one) can trade places with a
-  bottom-row key: hold Fn + left Shift about 5 seconds until a light between the
-  spaces blinks, then press the bottom left key. `keymap.kbd` already expects
-  it: Esc and left Ctrl are both `@low`, so nothing needs changing after.
-  Not tried yet.
+  on the Mac can see them.
+- Since that test the user has swapped Fn (it was just left of the spaces) with
+  the bottom left key, on the keyboard: hold Fn + left Shift about 5 seconds
+  until a light between the spaces blinks, then press the key to trade with. So
+  Fn is now bottom left. Only one of Fn and Pn can be moved at a time. Whether
+  the key left of the spaces now sends Esc or left Ctrl wasn't checked: keep
+  `esc` and `lctl` both `@low` until it is.
+- Vortex's other firmware (MPC, the web layout editor) isn't an improvement: it
+  fixes Fn just right of the spaces, which is Enter/Raise here, wipes the
+  keyboard's own programming, and needs Windows.
 - It has 4 layers of its own: Fn+M the default (no light under the left space),
   Fn+`,` Fn+`.` Fn+right Shift the programmable ones (red, green, blue). Holding
   Fn+R 5 seconds wipes the layer it is on, and both Alts all of them.

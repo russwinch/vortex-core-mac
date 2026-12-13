@@ -11,8 +11,9 @@ ROWS = [
     [1] * 13,
     [1.25] + [1] * 10 + [1.75],
     [1.75] + [1] * 9 + [1.25, "Fn1"],
-    [1.25, 1, 1, "Fn", 1.75, 2.75, 1, 1, "Pn", 1.25],
+    ["Fn", 1, 1, 1, 1.75, 2.75, 1, 1, "Pn", 1.25],
 ]
+SILENT = {"Fn": 1.25, "Pn": 1, "Fn1": 1}
 # The bottom row's left space is at the end of keymap.kbd's top row: both send bspc
 LEFT_SPACE = 4
 
@@ -85,7 +86,7 @@ def main():
     for y, row in enumerate(ROWS):
         x = 0
         for width in row:
-            w = 1 if isinstance(width, str) else width
+            w = SILENT[width] if isinstance(width, str) else width
             place.append({"x": x, "y": y, "w": w})
             x += w
 

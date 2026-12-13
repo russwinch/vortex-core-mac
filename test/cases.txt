@@ -74,9 +74,13 @@ Lower and H: left
 d:lctl t:30 d:h t:40 u:h t:30 u:lctl
 +Left -Left
 
-Lower on the third key from the left too
-d:lmet t:30 d:l t:40 u:l t:30 u:lmet
+Lower on the top left Esc too
+d:esc t:30 d:l t:40 u:l t:30 u:esc
 +Right -Right
+
+The third key on the bottom row is plain Cmd
+d:lmet t:30 d:c t:40 u:c t:30 u:lmet
++LGui +C -C -LGui
 
 Lower and Space: delete
 d:lctl t:200 d:spc t:40 u:spc t:40 u:lctl

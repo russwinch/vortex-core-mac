@@ -83,7 +83,7 @@ In `keymap.kbd`, in milliseconds:
 | Hold | What's on it |
 | --- | --- |
 | (nothing) | QWERTY; home row held: Ctrl Alt Cmd Shift, Shift Cmd Alt Ctrl |
-| **Lower**: bottom left key, or third from the left | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
+| **Lower**: just left of the spaces, or top left | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
 | **Raise**: just right of the spaces | numbers on the home row, their symbols above, brackets below; left space is Tab |
 
 | Key | Tap | Hold |
@@ -91,15 +91,17 @@ In `keymap.kbd`, in milliseconds:
 | left space | Backspace | Cmd |
 | right space | Space | Shift |
 | just right of the spaces | Enter | Raise |
-| bottom left; third from the left; Esc | Esc | Lower |
+| just left of the spaces; top left | Esc | Lower |
 | Enter | Enter | Shift |
 | right of `.` | `/` | |
 | bottom row: second, right Alt, right Ctrl | mute, volume down, volume up | |
+| bottom row: third | | Cmd |
 
-The left space sends Backspace because the keyboard was programmed to, with its
-own programming mode (the setting stays in the keyboard). If it ever types a
-space, the keyboard has been reset or is on another of its layers: see
-`CLAUDE.md`.
+Two things are set in the keyboard itself, and stay when it moves to another
+Mac: the left space sends Backspace, and Fn has swapped places with the bottom
+left key (to swap back, hold Fn and left Shift until the light between the
+spaces blinks, then press the key Fn should go to). If either changes back, the
+keyboard has been reset or is on another of its layers: see `CLAUDE.md`.
 
 ## If it stops
 

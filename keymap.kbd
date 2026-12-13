@@ -6,9 +6,8 @@
 ;;
 ;; / is on the key right of "." (right Shift). The thumbs, left to right:
 ;;
-;;   Esc/Lower      bottom left key, and the third from the left. The proper key,
-;;                  just left of the spaces, is Fn: the Mac can't see it. Swapping
-;;                  it with the bottom left key on the keyboard itself would fix it
+;;   Esc/Lower      just left of the spaces. Fn was there; the keyboard itself has
+;;                  swapped it with the bottom left key, which is now dead
 ;;   Backspace/Cmd  left space (the keyboard has been programmed to send Backspace)
 ;;   Space/Shift    right space
 ;;   Enter/Raise    just right of the spaces (sends right Cmd)
@@ -33,7 +32,7 @@
   esc        q          w          e          r          t          y          u          i          o          p          del        bspc
   tab        a          s          d          f          g          h          j          k          l          ;          ret
   lsft       z          x          c          v          b          n          m          ,          .          rsft
-  lctl       lalt       lmet                             spc                   rmet       ralt                  rctl
+             lalt       lmet       lctl                  spc                   rmet       ralt                  rctl
 )
 
 ;; Cmd for the app switcher, held from its first Tab until Lower is let go
@@ -85,7 +84,7 @@
   @low       q          w          e          r          t          y          u          i          o          p          del        @bsp
   tab        @ha        @hs        @hd        @hf        g          h          @hj        @hk        @hl        @h;        @ent
   lsft       z          x          c          v          b          n          m          ,          .          /
-  @low       mute       @low                             @sft                  @rai       vold                  volu
+             mute       lmet       @low                  @sft                  @rai       vold                  volu
 )
 
 ;; In the layers: _ the key below, XX nothing, S- Shift, C- Ctrl, A- Alt, M- Cmd.
@@ -95,7 +94,7 @@
   _          C-M-q      XX         C-down     M-A-left   M-A-right  S-=        -          S--        S-\        \          _          _
   _          prev       pp         next       C-left     C-right    left       down       up         rght       '          _
   _          M-S-3      M-C-S-4    C-up       @pap       @nap       XX         XX         A-3        =          S-'
-  _          _          _                                del                   _          _                     _
+             _          _          _                     del                   _          _                     _
 )
 
 ;; Raise: shifted numbers, numbers, brackets
@@ -103,5 +102,5 @@
   _          S-1        S-2        S-3        S-4        S-5        S-6        S-7        S-8        S-9        S-0        _          tab
   _          1          2          3          4          5          6          7          8          9          0          _
   _          S-grv      grv        S-9        S-[        [          ]          S-]        S-0        .          ret
-  _          _          _                                _                     _          _                     _
+             _          _          _                     _                     _          _                     _
 )
