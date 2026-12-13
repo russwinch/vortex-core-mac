@@ -1,0 +1,107 @@
+;; The Vortex Core's keymap on the Mac, for kanata. It follows the split
+;; keyboards' (config/keymap.dtsi in russwinch/zmk-config, Mac layer).
+;;
+;; After a change: ./vortex apply (see README.md). Language reference:
+;; https://github.com/jtroo/kanata/blob/v1.12.0/docs/config.adoc
+;;
+;; / is on the key right of "." (right Shift). The thumbs, left to right:
+;;
+;;   Esc/Lower      bottom left key, and the third from the left. The proper key,
+;;                  just left of the spaces, is Fn: the Mac can't see it. Swapping
+;;                  it with the bottom left key on the keyboard itself would fix it
+;;   Backspace/Cmd  left space (the keyboard has been programmed to send Backspace)
+;;   Space/Shift    right space
+;;   Enter/Raise    just right of the spaces (sends right Cmd)
+
+(defcfg
+  ;; only this keyboard, by the name it gives itself; all others are left alone
+  macos-dev-names-include ("USB-HID Keyboard")
+  macos-continue-if-no-devs-found yes
+  process-unmapped-keys yes
+)
+
+;; For the home-row mods: the hand each key is under. The thumbs are left out.
+(defhands
+  (left  q w e r t a s d f g z x c v b tab lsft)
+  (right y u i o p h j k l ; n m , . rsft del ret)
+)
+
+;; What each key sends to the Mac, laid out as on the keyboard. The gaps in the
+;; bottom rows are Fn, Pn and Fn1, which send nothing. Every layer below has the
+;; same keys in the same places.
+(defsrc
+  esc  q    w    e    r    t    y    u    i    o    p    del  bspc
+  tab  a    s    d    f    g    h    j    k    l    ;    ret
+  lsft z    x    c    v    b    n    m    ,    .    rsft
+  lctl lalt lmet           spc            rmet ralt      rctl
+)
+
+;; Cmd for the app switcher, held from its first Tab until Lower is let go
+(defvirtualkeys appcmd lmet)
+
+;; Home-row mods: held 280 ms is a mod; within 100 ms of another key, a letter.
+;; The next key decides: other hand or a thumb (unknown-hand), the mod; same
+;; hand, the letter; another home-row mod of that hand (mates), wait for the
+;; key after it, so Cmd+Shift and the like can be held together.
+(deftemplate hrm (tap mod mates)
+  (tap-hold-opposite-hand-release 280 $tap $mod
+    (timeout hold)
+    (same-hand tap)
+    (unknown-hand hold)
+    $mates
+    (neutral ignore)
+    (require-prior-idle 100)
+    (tap-repress-timeout 175))
+)
+
+(defalias
+  ha (t! hrm a lctl (neutral-keys a s d f))
+  hs (t! hrm s lalt (neutral-keys a s d f))
+  hd (t! hrm d lmet (neutral-keys a s d f))
+  hf (t! hrm f lsft (neutral-keys a s d f))
+  hj (t! hrm j rsft (neutral-keys j k l ;))
+  hk (t! hrm k rmet (neutral-keys j k l ;))
+  hl (t! hrm l ralt (neutral-keys j k l ;))
+  h; (t! hrm ; rctl (neutral-keys j k l ;))
+
+  ;; thumbs
+  low (tap-hold-press 0 150 esc (multi
+        (layer-while-held lower)
+        (on-release release-virtualkey appcmd)))
+  bsp (tap-hold 199 250 bspc lmet)
+  sft (tap-hold-release 175 200 spc rsft)
+  rai (tap-hold-press 0 150 ret (layer-while-held raise))
+
+  ;; as the Corne's outer keys
+  ent (tap-hold-release 175 200 ret rsft)
+
+  ;; app switcher
+  nap (multi (on-press press-virtualkey appcmd) (macro 5 tab))
+  pap (multi (on-press press-virtualkey appcmd) (macro 5 S-tab))
+)
+
+;; Mac: QWERTY, home-row mods Ctrl Alt Cmd Shift | Shift Cmd Alt Ctrl
+(deflayer base
+  @low q    w    e    r    t    y    u    i    o    p    del  @bsp
+  tab  @ha  @hs  @hd  @hf  g    h    @hj  @hk  @hl  @h;  @ent
+  lsft z    x    c    v    b    n    m    ,    .    /
+  @low mute @low           @sft           @rai vold      volu
+)
+
+;; In the layers: _ the key below, XX nothing, S- Shift, C- Ctrl, A- Alt, M- Cmd.
+
+;; Lower: lock, media, tabs, desktops, screenshots, Mission Control, app switcher | arrows, symbols
+(deflayer lower
+  _    C-M-q XX    C-down M-A-left M-A-right S-=  -    S--  S-\  \    _    _
+  _    prev  pp    next   C-left   C-right   left down up   rght '    _
+  _    M-S-3 M-C-S-4 C-up @pap     @nap      XX   XX   A-3  =    S-'
+  _    _     _             del            _    _         _
+)
+
+;; Raise: shifted numbers, numbers, brackets
+(deflayer raise
+  _    S-1  S-2  S-3  S-4  S-5  S-6  S-7  S-8  S-9  S-0  _    tab
+  _    1    2    3    4    5    6    7    8    9    0    _
+  _    S-grv grv S-9  S-[  [    ]    S-]  S-0  .    ret
+  _    _    _              _              _    _         _
+)

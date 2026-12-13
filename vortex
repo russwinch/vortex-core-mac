@@ -1,0 +1,190 @@
+#!/bin/bash
+# Installs and runs the Vortex Core's keymap on this Mac. See README.md.
+set -u
+cd "$(dirname "$0")" || exit 1
+
+KANATA_VERSION=1.12.0
+KANATA_SHA_arm64=839769d189911b5881e11550eaa2039705213fb725865d088f5a2e3a6c10de32
+KANATA_SHA_x64=bdb8b2f7ae2a648336a2561c7c6c00a736cd76e012035df651114b304c5ffb01
+DRIVER_VERSION=6.2.0   # the one this kanata needs
+DRIVER_SHA=9e8c46239f0748161241e42444857901224e5c82f5b58a1731df4c70bf0736a8
+
+DIR="/Library/Application Support/vortex-core-mac"   # the administrator's
+BIN="$DIR/kanata"
+CONF="$DIR/keymap/keymap.kbd"                        # yours, so apply needs no password
+LOG=/Library/Logs/vortex-core-mac.log
+JOB=vortex-core-mac                                  # uninstall has these paths in full
+DRIVER_PKG=org.pqrs.Karabiner-DriverKit-VirtualHIDDevice
+DRIVER_DIR="/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice"
+HELPER="$DRIVER_DIR/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon"
+MANAGER=/Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager
+PRIVACY='x-apple.systempreferences:com.apple.preference.security?Privacy_'
+
+say() { echo "==> $*"; }
+die() { echo "Stopped: $*" >&2; exit 1; }
+installed() { [ -x "$BIN" ] && [ -f "$CONF" ] || die "not installed on this Mac yet. Run ./vortex install"; }
+pid() { launchctl print "system/$JOB.kanata" 2>/dev/null | awk '$1 == "pid" {print $3; exit}'; }
+driver_on() { systemextensionsctl list 2>/dev/null | grep "$DRIVER_PKG" | grep -q 'activated enabled'; }
+
+# kanata restarts every few seconds when it can't work: it is up once the same
+# one has lasted.
+stays_up() {
+  local p i; p=$(pid); [ -n "$p" ] || return 1
+  for i in 1 2 3 4 5 6 7 8; do sleep 1; [ "$(pid)" = "$p" ] || return 1; done
+}
+
+last_error() { sed $'s/\x1b\\[[0-9;]*m//g' "$LOG" 2>/dev/null | grep -E 'ERROR|Error|help:' | tail -3; }
+
+fetch() { # url, sha256, file
+  curl -fsSL -o "$3" "$1" || die "could not download $1"
+  [ "$(shasum -a 256 "$3" | cut -d' ' -f1)" = "$2" ] || die "$1 is not the file expected (checksum differs)"
+}
+
+job() { # name, then plist lines
+  local n=$JOB.$1 f=/Library/LaunchDaemons/$JOB.$1.plist i; shift
+  { echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">'
+    echo "<plist version=\"1.0\"><dict><key>Label</key><string>$n</string>"
+    printf '%s\n' "$@"; echo '</dict></plist>'; } | sudo tee "$f" >/dev/null
+  sudo chown root:wheel "$f"; sudo chmod 644 "$f"; plutil -lint -s "$f" || die "bad $f"
+  # a job just removed can take a moment to go
+  for i in 1 2 3 4 5 6; do sudo launchctl bootstrap system "$f" 2>/dev/null && return; sleep 1; done
+  die "macOS would not start $n"
+}
+args() { echo '<key>ProgramArguments</key><array>'; local a; for a; do echo "<string>$a</string>"; done; echo '</array>'; }
+unload() { local j; for j in reload kanata helper; do sudo launchctl bootout "system/$JOB.$j" 2>/dev/null; done; }
+
+install() {
+  local arch tmp v i wait_for asked=
+  [ "$(id -u)" != 0 ] || die "run it without sudo; it asks for your password itself"
+  case "$(uname -m)" in arm64) arch=arm64;; *) arch=x64;; esac
+  [ ! -d "/Applications/Karabiner-Elements.app" ] ||
+    die "Karabiner-Elements is installed, and both can't have the keyboard. Remove it first."
+  say "Your Mac password, once (nothing shows as you type)"
+  sudo -v || die "this needs an administrator"
+  ( while sleep 50; do kill -0 $$ 2>/dev/null && sudo -n true 2>/dev/null || exit; done ) &
+  tmp=$(mktemp -d) || die "no temporary folder"   # macOS clears it
+
+  v=$(pkgutil --pkg-info "$DRIVER_PKG" 2>/dev/null | awk '/^version/ {print $2}')
+  if [ ! -x "$HELPER" ] || [ -z "$v" ]; then
+    say "Installing the virtual keyboard driver $DRIVER_VERSION"
+    fetch "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v$DRIVER_VERSION/Karabiner-DriverKit-VirtualHIDDevice-$DRIVER_VERSION.pkg" "$DRIVER_SHA" "$tmp/driver.pkg"
+    sudo installer -pkg "$tmp/driver.pkg" -target / >/dev/null || die "the driver did not install"
+  elif [ "$v" != "$DRIVER_VERSION" ]; then
+    die "driver $v is already here, and kanata $KANATA_VERSION needs $DRIVER_VERSION. Something else may be using it."
+  fi
+  if ! driver_on; then
+    say "Turning the driver on. If macOS asks, allow it in System Settings:"
+    echo "    General > Login Items & Extensions > Driver Extensions > Karabiner"
+    "$MANAGER" activate >/dev/null 2>&1 &
+    sleep 3; driver_on || open 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension'
+    for i in $(seq 1 150); do driver_on && break; sleep 2; done
+    driver_on || die "the driver is still off. Allow it (or restart the Mac if it asks), then run ./vortex install again"
+  fi
+
+  if [ "$(cat "$DIR/version" 2>/dev/null)" != "$KANATA_VERSION" ] || [ ! -x "$BIN" ]; then
+    say "Installing kanata $KANATA_VERSION"
+    v=KANATA_SHA_$arch
+    fetch "https://github.com/jtroo/kanata/releases/download/v$KANATA_VERSION/macos-binaries-$arch.zip" "${!v}" "$tmp/kanata.zip"
+    mkdir "$tmp/kanata" && ditto -xk "$tmp/kanata.zip" "$tmp/kanata" && [ -f "$tmp/kanata/kanata_macos_$arch" ] || die "kanata is not in its download"
+    sudo mkdir -p "$DIR"; sudo chown root:wheel "$DIR"; sudo chmod 755 "$DIR"
+    sudo install -o root -g wheel -m 755 "$tmp/kanata/kanata_macos_$arch" "$BIN"
+    echo "$KANATA_VERSION" | sudo tee "$DIR/version" >/dev/null
+  fi
+  "$BIN" --check --cfg keymap.kbd >"$tmp/check" 2>&1 || { cat "$tmp/check"; die "keymap.kbd has a mistake in it"; }
+  sudo install -d -o "$(id -u)" -g "$(id -g)" -m 755 "$DIR/keymap"
+  cat keymap.kbd > "$CONF"
+
+  say "Starting it, now and whenever the Mac starts"
+  unload; sleep 1; echo | sudo tee "$LOG" >/dev/null
+  job helper "$(args "$HELPER")" '<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>'
+  # only errors are logged: on the Mac kanata 1.12 also prints a line a second
+  job kanata "$(args "$BIN" --no-wait --cfg "$CONF")" \
+    '<key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>5</integer>' \
+    "<key>StandardOutPath</key><string>/dev/null</string><key>StandardErrorPath</key><string>$LOG</string>"
+  # restarts kanata when the keymap is changed, so apply needs no password
+  job reload "$(args /bin/launchctl kickstart -k "system/$JOB.kanata")" \
+    "<key>WatchPaths</key><array><string>$CONF</string></array><key>ThrottleInterval</key><integer>2</integer>"
+
+  for i in $(seq 1 60); do
+    stays_up && { say "Working. Hold the key just right of the spaces and press A S D: 123."; return; }
+    case "$(last_error)" in
+      *"Input Monitoring"*) wait_for=ListenEvent; v="Input Monitoring";;
+      *Accessibility*) wait_for=Accessibility; v="Accessibility";;
+      *) sleep 2; continue;;
+    esac
+    if [ "$asked" != "$wait_for" ]; then
+      asked=$wait_for
+      say "Switch kanata on in the list that has opened: Privacy & Security > $v"
+      echo "    Not in it? Drag the kanata file there from the Finder window, or press +."
+      echo "    An older kanata already in it? Remove that with -, then add this one."
+      open -R "$BIN"; open "$PRIVACY$wait_for"
+    fi
+    sleep 2
+  done
+  last_error; die "it is not running yet. Once the permissions are on it starts by itself; ./vortex status says"
+}
+
+apply() {
+  local out; installed
+  out=$("$BIN" --check --cfg keymap.kbd 2>&1) || { echo "$out"; die "keymap.kbd has a mistake in it, so the old keymap is still in use"; }
+  cat keymap.kbd > "$CONF"
+  echo "Checked and sent. Restarting (about 10 seconds)..."; sleep 4
+  stays_up || { last_error; die "kanata is not running: see ./vortex status"; }
+  echo "The new keymap is on."
+}
+
+watch() {
+  local last now; installed
+  echo "Applying keymap.kbd each time it is saved. Ctrl+C to stop."
+  last=$(stat -f %m keymap.kbd)
+  while sleep 1; do
+    now=$(stat -f %m keymap.kbd 2>/dev/null) || continue
+    [ "$now" = "$last" ] || { last=$now; ( apply ); }
+  done
+}
+
+status() {
+  local s=0
+  if driver_on; then echo "Driver:   on"; else echo "Driver:   off"; s=1; fi
+  [ -x "$BIN" ] || { echo "kanata:   not installed (./vortex install)"; return 1; }
+  if stays_up; then echo "kanata:   running"; else echo "kanata:   not running"; last_error; s=1; fi
+  if ioreg -r -c IOHIDDevice -l -w0 | grep '"Product" = "USB-HID Keyboard"' >/dev/null; then echo "Keyboard: plugged in"; else echo "Keyboard: not found"; fi
+  if cmp -s keymap.kbd "$CONF"; then echo "Keymap:   this folder's keymap.kbd is in use"; else echo "Keymap:   this folder's keymap.kbd is not in use yet (./vortex apply)"; fi
+  return $s
+}
+
+uninstall() {
+  sudo -v || exit 1
+  unload
+  sudo rm -f /Library/LaunchDaemons/vortex-core-mac.helper.plist
+  sudo rm -f /Library/LaunchDaemons/vortex-core-mac.kanata.plist
+  sudo rm -f /Library/LaunchDaemons/vortex-core-mac.reload.plist
+  sudo rm -f /Library/Logs/vortex-core-mac.log
+  sudo rm -rf "/Library/Application Support/vortex-core-mac"
+  echo "Removed: the keyboard is back to how it was. Take kanata out of Privacy & Security >"
+  echo "Input Monitoring and Accessibility by hand. The driver is left, in case something"
+  echo "else uses it; README.md says how to remove it."
+}
+
+case "${1:-}" in
+  install) install;;
+  apply) apply;;
+  watch) watch;;
+  update) git pull --ff-only && exec ./vortex apply;;
+  restart) installed; touch "$CONF"; sleep 4; status;;
+  status) status;;
+  test) exec python3 test/run.py;;
+  uninstall) uninstall;;
+  *) cat <<'H'
+./vortex install     set this Mac up (also after a kanata version change)
+./vortex apply       check keymap.kbd and start using it
+./vortex watch       apply it each time it is saved
+./vortex update      fetch the latest keymap from GitHub and apply it
+./vortex test        try the keymap without the keyboard (needs Rust)
+./vortex status      is it running, and if not, why
+./vortex restart     if it stops working, e.g. after the Mac has slept
+./vortex uninstall   take it all off this Mac
+H
+  ;;
+esac

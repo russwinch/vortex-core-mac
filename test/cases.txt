@@ -1,0 +1,103 @@
+# Three lines each: what it checks, the keys pressed, what the Mac should get
+# ("nothing" if nothing). See run.py. After a change meant to alter a result,
+# python3 test/run.py --show prints them all as they are now.
+
+A letter
+d:a t:40 u:a
++A -A
+
+Fast roll across hands types letters
+d:f t:60 d:j t:40 u:f t:60 u:j
++F +J -F -J
+
+Fast roll along the home row types letters
+d:a t:50 d:s t:40 u:a t:40 d:d t:40 u:s t:40 u:d
++A +S -A +D -S -D
+
+D held, other hand's L tapped: Cmd+L
+d:d t:100 d:l t:50 u:l t:50 u:d
++LGui +L -L -LGui
+
+D and C, same hand, quick: letters
+d:d t:80 d:c t:50 u:c t:50 u:d
++D +C -C -D
+
+D held 400 ms then C, same hand: Cmd+C
+d:d t:400 d:c t:50 u:c t:50 u:d
++LGui +C -C -LGui
+
+D and F held, then J: Cmd+Shift+J
+d:d t:60 d:f t:80 d:j t:50 u:j t:40 u:f t:20 u:d
++LGui +LShift +J -J -LShift -LGui
+
+All four held, then J: Ctrl+Alt+Cmd+Shift+J
+d:a t:20 d:s t:20 d:d t:20 d:f t:80 d:j t:50 u:j t:40 u:f u:d u:s u:a
++LCtrl +LAlt +LGui +LShift +J -J -LShift -LGui -LAlt -LCtrl
+
+D held just after another key: still letters
+d:x t:30 u:x t:20 d:d t:80 d:j t:40 u:j t:40 u:d
++X -X +D +J -J -D
+
+D held, then Space: Cmd+Space
+d:d t:100 d:spc t:50 u:spc t:50 u:d
++LGui +Space -Space -LGui
+
+Space held, then A: capital A
+d:spc t:60 d:a t:40 u:a t:40 u:spc
++RShift +A -A -RShift
+
+Space rolled into T: a space, then t
+d:spc t:50 d:t t:20 u:spc t:40 u:t
++Space +T -Space -T
+
+Backspace rolled into T: never Cmd+T
+d:bspc t:80 d:t t:40 u:bspc t:40 u:t
++BSpace +T -BSpace -T
+
+Backspace held, then T: Cmd+T
+d:bspc t:300 d:t t:40 u:t t:40 u:bspc
++LGui +T -T -LGui
+
+Backspace tapped, then held: keeps deleting
+d:bspc t:40 u:bspc t:60 d:bspc t:400 u:bspc
++BSpace -BSpace +BSpace -BSpace
+
+Esc tapped
+d:lctl t:60 u:lctl
++Escape -Escape
+
+Enter tapped straight after typing
+d:t t:30 u:t t:20 d:rmet t:60 u:rmet
++T -T +Enter -Enter
+
+Lower and H: left
+d:lctl t:30 d:h t:40 u:h t:30 u:lctl
++Left -Left
+
+Lower on the third key from the left too
+d:lmet t:30 d:l t:40 u:l t:30 u:lmet
++Right -Right
+
+Lower and Space: delete
+d:lctl t:200 d:spc t:40 u:spc t:40 u:lctl
++Delete -Delete
+
+Raise and A: 1
+d:rmet t:30 d:a t:40 u:a t:30 u:rmet
++Kb1 -Kb1
+
+Raise and Q: !
+d:rmet t:30 d:q t:40 u:q t:30 u:rmet
++LShift +Kb1 -LShift -Kb1
+
+Raise and left space: Tab
+d:rmet t:200 d:bspc t:40 u:bspc t:40 u:rmet
++Tab -Tab
+
+App switcher, B B V: Cmd held until Lower is let go
+d:lctl t:200 d:b t:40 u:b t:100 d:b t:40 u:b t:100 d:v t:40 u:v t:100 u:lctl
++LGui +Tab -Tab +Tab -Tab +LShift +Tab -Tab -LShift -LGui -LGui -LGui
+
+Right Shift: /, and ? with Space held
+d:rsft t:40 u:rsft t:200 d:spc t:60 d:rsft t:40 u:rsft t:40 u:spc
++Slash -Slash +RShift +Slash -Slash -RShift
