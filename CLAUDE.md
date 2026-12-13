@@ -23,40 +23,28 @@ how to install, change and apply it. Keep its tables in step with `keymap.kbd`.
 The keymap it follows is `config/keymap.dtsi` in russwinch/zmk-config (a ZMK
 keymap, its Mac layer). Nothing keeps the two in step: if asked to match the
 splits, compare them key by key. Its `hml`/`hmr`, `ts` and Raise's `&lt` are
-`hrm`, `sft` and `rai` here. Lower is on Backspace (`low`), not Esc, and there is
-no Cmd on a thumb. Left out on purpose: its Windows and
+`hrm`, `sft` and `rai` here. There is no Cmd on Backspace's hold (the left
+space and top right both send Backspace, and look the same). Left out on purpose: its Windows and
 Config layers.
 
 ## The keyboard
 
-- **Never flash it**, with anything. Its chip is locked: the QMK port
-  (pok3r-custom/qmk_pok3r) hard-faults on a locked chip, and getting it back
-  takes opening it up. USB ID 04d9:0175, bootloader KB0175, Vortex's firmware
-  V1.04.05, probably the kind programmed on the keyboard (Fn+D while plugging
-  in showed no drive, but which key is Fn was in doubt).
-- What its keys send, tested on 2026-12-13. Bottom row, left to right: Esc, left
-  Alt, left Cmd, nothing, Backspace (left space), Space (right space), right
-  Cmd, right Alt, nothing, right Ctrl. Row above, right of `.`: right Shift,
-  nothing. Some of that was programmed into it earlier.
-- The silent three are Fn, Pn and Fn1, handled inside the keyboard. No software
-  on the Mac can see them. Fn is the one just left of the spaces; with H J K L it
-  gives arrows, programmed into the keyboard, which is easily taken for Lower.
-- Don't move Fn (hold Fn + left Shift, then the key to trade with): it works,
-  but this keyboard forgets it when unplugged. That is why Lower is on the left
-  space. The user decided to leave Fn alone.
-- Bottom left and top left both send Esc, and the left space and top right both
-  Backspace: the Mac can't tell either pair apart, so they always do the same.
-- Keys can hold shortcuts programmed into the keyboard long ago, and kanata then
-  remaps the pieces: top left, it seems, sent right Alt and `-` (a long dash), which came
-  out as volume down and `-`. The user put Esc back on it. If a key does two odd
-  things at once, suspect this. To reprogram one: Fn + right Ctrl (right space
-  light blue), the key, what it should send, Pn, Fn + right Ctrl.
-- Vortex's other firmware (MPC, the web layout editor) isn't an improvement: it
-  fixes Fn just right of the spaces, which is Enter/Raise here, wipes the
-  keyboard's own programming, and needs Windows.
+- It needs firmware `keys` from `~/vortex-core-firmware` (github.com/russwinch/vortex-core-firmware,
+  private: Vortex gives no licence to share or change its firmware). How the
+  firmware works, and why new settings weren't saved before, is in its CLAUDE.md.
+  Keep that out of this repo, which is public, and don't flash anything without
+  the user's explicit OK. `~/vortex-core-firmware/flash.py info` says what is on.
+- Bottom row, left to right: Fn, left Cmd, left Alt, left Ctrl, Backspace (left
+  space), Space, right Cmd, right Alt, Fn1, right Ctrl. Right of right Shift is Pn.
+  The Mac can't see Fn, Fn1 and Pn. The keymap makes
+  the second Mute and the third Cmd.
+- The left space and top right both send Backspace: the Mac can't tell them
+  apart, so they always do the same.
 - It has 4 layers of its own: Fn+M the default (no light under the left space),
-  Fn+`,` Fn+`.` Fn+right Shift the programmable ones (red, green, blue). The user's is red. Holding
-  Fn+R 5 seconds wipes the layer it is on, and both Alts all of them.
+  Fn+`,` Fn+`.` Fn+right Shift the programmable ones (red, green, blue). The user's
+  is red, blank since 2026-12-13. Holding Fn+R 5 seconds wipes the layer it is on,
+  and both Alts all of them. Keys can be programmed on it to send shortcuts, which
+  kanata then remaps the pieces of: if a key does two odd things, suspect that.
 - It calls itself "USB-HID Keyboard", and so may other cheap keyboards, which
   would be remapped too (`macos-dev-names-include`).
 

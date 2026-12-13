@@ -10,12 +10,12 @@ DRAWER = "keymap-drawer==0.23.0"
 ROWS = [
     [1] * 13,
     [1.25] + [1] * 10 + [1.75],
-    [1.75] + [1] * 9 + [1.25, "Fn1"],
-    [1.25, 1, 1, "Fn", 1.75, 2.75, 1, 1, "Pn", 1.25],
+    [1.75] + [1] * 9 + [1.25, "Pn"],
+    ["Fn", 1, 1, 1, 1.75, 2.75, 1, 1, "Fn1", 1.25],
 ]
-SILENT = {"Fn": 1, "Pn": 1, "Fn1": 1}
+SILENT = {"Fn": 1.25, "Pn": 1, "Fn1": 1}
 # Bottom row keys that send the same as one further up: column, place in defsrc
-SAME = {0: 0, 4: 12}  # bottom left is Esc, the left space Backspace
+SAME = {4: 12}  # the left space is Backspace
 
 KEYS = {
     "lctl": "⌃", "rctl": "⌃", "lalt": "⌥", "ralt": "⌥", "lmet": "⌘", "rmet": "⌘", "lsft": "⇧", "rsft": "⇧",

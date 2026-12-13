@@ -6,13 +6,13 @@
 ;;
 ;; / is on the key right of "." (right Shift). The thumbs, left to right:
 ;;
-;;   Backspace/Lower  left space (the keyboard is programmed to send Backspace, so
-;;                    the top right Backspace does the same)
+;;   Esc/Lower        just left of the spaces (sends left Ctrl)
+;;   Backspace        left space (so does the top right key)
 ;;   Space/Shift      right space
 ;;   Enter/Raise      just right of the spaces (sends right Cmd)
 ;;
-;; On the splits Lower is a thumb key further left, held Esc. Here that key is
-;; Fn, which the Mac can't see. Esc is top left, and bottom left sends it too.
+;; They send those because the firmware on the keyboard was changed to. Bottom
+;; left is Fn, which the Mac can't see. Esc is also top left.
 
 (defcfg
   ;; only this keyboard, by the name it gives itself; all others are left alone
@@ -34,7 +34,7 @@
   esc        q          w          e          r          t          y          u          i          o          p          del        bspc
   tab        a          s          d          f          g          h          j          k          l          ;          ret
   lsft       z          x          c          v          b          n          m          ,          .          rsft
-             lalt       lmet                             spc                   rmet       ralt                  rctl
+             lmet       lalt       lctl                  spc                   rmet       ralt                  rctl
 )
 
 ;; Cmd for the app switcher, held from its first Tab until Lower is let go
@@ -66,9 +66,7 @@
   h; (t! hrm ; rctl (neutral-keys j k l ;))
 
   ;; thumbs
-  ;; low: Lower as soon as another key is pressed and let go while it is held, so
-  ;; Backspace rolled into a letter is still both
-  low (tap-hold-release 199 200 bspc (multi
+  low (tap-hold-press 0 150 esc (multi
         (layer-while-held lower)
         (on-release release-virtualkey appcmd)))
   sft (tap-hold-release 175 200 spc rsft)
@@ -84,10 +82,10 @@
 
 ;; Mac: QWERTY, home-row mods Ctrl Alt Cmd Shift | Shift Cmd Alt Ctrl
 (deflayer base
-  esc        q          w          e          r          t          y          u          i          o          p          del        @low
+  esc        q          w          e          r          t          y          u          i          o          p          del        bspc
   tab        @ha        @hs        @hd        @hf        g          h          @hj        @hk        @hl        @h;        @ent
   lsft       z          x          c          v          b          n          m          ,          .          /
-             mute       lmet                             @sft                  @rai       vold                  volu
+             mute       lmet       @low                  @sft                  @rai       vold                  volu
 )
 
 ;; In the layers: _ the key below, XX nothing, S- Shift, C- Ctrl, A- Alt, M- Cmd.
@@ -97,7 +95,7 @@
   _          C-M-q      XX         C-down     M-A-left   M-A-right  S-=        -          S--        S-\        \          _          _
   _          prev       pp         next       C-left     C-right    left       down       up         rght       '          _
   _          M-S-3      M-C-S-4    C-up       @pap       @nap       XX         XX         A-3        =          S-'
-             _          _                                del                   _          _                     _
+             _          _          _                     del                   _          _                     _
 )
 
 ;; Raise: shifted numbers, numbers, brackets
@@ -105,5 +103,5 @@
   _          S-1        S-2        S-3        S-4        S-5        S-6        S-7        S-8        S-9        S-0        _          tab
   _          1          2          3          4          5          6          7          8          9          0          _
   _          S-grv      grv        S-9        S-[        [          ]          S-]        S-0        .          ret
-             _          _                                _                     _          _                     _
+             _          _          _                     _                     _          _                     _
 )

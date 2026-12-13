@@ -3,7 +3,8 @@
 Makes a Vortex Core (the 47-key one) type like my
 [split keyboards](https://github.com/russwinch/zmk-config): home-row mods, and
 layers on the thumbs. [kanata](https://github.com/jtroo/kanata) does it on the
-Mac. Nothing is flashed to the keyboard, and other keyboards are left alone.
+Mac, and other keyboards are left alone. The keyboard itself has a small change to
+its firmware, which isn't here, so that the Mac sees the keys beside the spaces.
 
 ![Every layer](picture/keymap.svg)
 
@@ -75,34 +76,30 @@ In `keymap.kbd`, in milliseconds:
 | letters turn into shortcuts while typing | `require-prior-idle` up from 100 |
 | shortcuts come out as letters | `require-prior-idle` down, or `280` (how long is a hold) down |
 | Space makes capitals by accident | `200` in `sft` up |
-| Backspace opens Lower by accident, or is slow to | `200` in `low` up, or down |
-| a quick Enter opens Raise | `tap-hold-press` to `tap-hold-release` in `rai` |
+| a quick Esc opens Lower, or Enter Raise | `tap-hold-press` to `tap-hold-release` in `low`, `rai` |
 
 ## The keys
 
 | Hold | What's on it |
 | --- | --- |
 | (nothing) | QWERTY; home row held: Ctrl Alt Cmd Shift, Shift Cmd Alt Ctrl |
-| **Lower**: left space | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
+| **Lower**: just left of the spaces | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
 | **Raise**: just right of the spaces | numbers on the home row, their symbols above, brackets below; left space is Tab |
 
 | Key | Tap | Hold |
 | --- | --- | --- |
-| left space; top right | Backspace | Lower |
+| just left of the spaces | Esc | Lower |
+| left space; top right | Backspace | |
 | right space | Space | Shift |
 | just right of the spaces | Enter | Raise |
-| top left; bottom left | Esc | |
+| top left | Esc | |
 | Enter | Enter | Shift |
 | right of `.` | `/` | |
 | bottom row: second, right Alt, right Ctrl | mute, volume down, volume up | |
 | bottom row: third | | Cmd |
 
-The left space sends Backspace, and bottom left Esc, because the keyboard was
-programmed to (those stay in it). If the left space ever types a space, the
-keyboard is on another of its own layers, or has been reset: the light under it
-should be red, and Fn (just left of the spaces) and `,` brings red back.
-
-Fn, Fn1 and Pn work inside the keyboard. Fn with H J K L is arrows too.
+Fn (bottom left), Fn1 and Pn work inside the keyboard. It has layers of its own: the
+light under the left space should be red, and Fn and `,` brings red back.
 
 ## If it stops
 

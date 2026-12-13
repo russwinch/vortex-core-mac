@@ -74,6 +74,18 @@ Esc, however long it is held
 d:esc t:400 u:esc
 +Escape -Escape
 
+Tab tapped
+d:tab t:60 u:tab
++Tab -Tab
+
+Cmd+Tab
+d:lalt t:60 d:tab t:50 u:tab t:50 u:lalt
++LGui +Tab -Tab -LGui
+
+Right Alt: volume down
+d:ralt t:60 u:ralt
++VolDown -VolDown
+
 Backspace rolled into T: both
 d:bspc t:80 d:t t:40 u:bspc t:40 u:t
 +BSpace +T -BSpace -T
@@ -86,22 +98,30 @@ D held, then Backspace: Cmd+Backspace
 d:d t:100 d:bspc t:50 u:bspc t:50 u:d
 +LGui +BSpace -BSpace -LGui
 
-Lower (left space held) and H, quick: left
-d:bspc t:60 d:h t:40 u:h t:30 u:bspc
+Left of the spaces tapped: Esc
+d:lctl t:60 u:lctl
++Escape -Escape
+
+Left of the spaces held alone: nothing
+d:lctl t:400 u:lctl
+nothing
+
+Lower (left of the spaces held) and H, quick: left
+d:lctl t:60 d:h t:40 u:h t:30 u:lctl
 +Left -Left
 
 Lower held a while, then D: next track
-d:bspc t:300 d:d t:40 u:d t:30 u:bspc
+d:lctl t:300 d:d t:40 u:d t:30 u:lctl
 +MediaNextSong -MediaNextSong
 
 Lower and Space: delete
-d:bspc t:250 d:spc t:40 u:spc t:40 u:bspc
+d:lctl t:250 d:spc t:40 u:spc t:40 u:lctl
 +Delete -Delete
 
 App switcher, B B V: Cmd held until Lower is let go
-d:bspc t:250 d:b t:40 u:b t:100 d:b t:40 u:b t:100 d:v t:40 u:v t:100 u:bspc
+d:lctl t:250 d:b t:40 u:b t:100 d:b t:40 u:b t:100 d:v t:40 u:v t:100 u:lctl
 +LGui +Tab -Tab +Tab -Tab +LShift +Tab -Tab -LShift -LGui -LGui -LGui
 
 The third key on the bottom row is plain Cmd
-d:lmet t:30 d:c t:40 u:c t:30 u:lmet
+d:lalt t:30 d:c t:40 u:c t:30 u:lalt
 +LGui +C -C -LGui
