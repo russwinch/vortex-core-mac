@@ -75,33 +75,34 @@ In `keymap.kbd`, in milliseconds:
 | letters turn into shortcuts while typing | `require-prior-idle` up from 100 |
 | shortcuts come out as letters | `require-prior-idle` down, or `280` (how long is a hold) down |
 | Space makes capitals by accident | `200` in `sft` up |
-| Backspace is slow to become Cmd | `250` in `bsp` down |
-| a quick Esc or Enter opens a layer | `tap-hold-press` to `tap-hold-release` in `low` and `rai` |
+| Backspace opens Lower by accident, or is slow to | `200` in `low` up, or down |
+| a quick Enter opens Raise | `tap-hold-press` to `tap-hold-release` in `rai` |
 
 ## The keys
 
 | Hold | What's on it |
 | --- | --- |
 | (nothing) | QWERTY; home row held: Ctrl Alt Cmd Shift, Shift Cmd Alt Ctrl |
-| **Lower**: just left of the spaces, or top left | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
+| **Lower**: left space | left hand: lock, media, tabs, desktops, screenshots, Mission Control, app switcher (B, V); right hand: arrows on H J K L, symbols |
 | **Raise**: just right of the spaces | numbers on the home row, their symbols above, brackets below; left space is Tab |
 
 | Key | Tap | Hold |
 | --- | --- | --- |
-| left space | Backspace | Cmd |
+| left space; top right | Backspace | Lower |
 | right space | Space | Shift |
 | just right of the spaces | Enter | Raise |
-| just left of the spaces; top left | Esc | Lower |
+| top left; bottom left | Esc | |
 | Enter | Enter | Shift |
 | right of `.` | `/` | |
 | bottom row: second, right Alt, right Ctrl | mute, volume down, volume up | |
 | bottom row: third | | Cmd |
 
-Two things are set in the keyboard itself, and stay when it moves to another
-Mac: the left space sends Backspace, and Fn has swapped places with the bottom
-left key (to swap back, hold Fn and left Shift until the light between the
-spaces blinks, then press the key Fn should go to). If either changes back, the
-keyboard has been reset or is on another of its layers: see `CLAUDE.md`.
+The left space sends Backspace, and bottom left Esc, because the keyboard was
+programmed to (those stay in it). If the left space ever types a space, the
+keyboard is on another of its own layers, or has been reset: the light under it
+should be red, and Fn (just left of the spaces) and `,` brings red back.
+
+Fn, Fn1 and Pn work inside the keyboard. Fn with H J K L is arrows too.
 
 ## If it stops
 

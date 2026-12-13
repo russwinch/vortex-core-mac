@@ -11,11 +11,11 @@ ROWS = [
     [1] * 13,
     [1.25] + [1] * 10 + [1.75],
     [1.75] + [1] * 9 + [1.25, "Fn1"],
-    ["Fn", 1, 1, 1, 1.75, 2.75, 1, 1, "Pn", 1.25],
+    [1.25, 1, 1, "Fn", 1.75, 2.75, 1, 1, "Pn", 1.25],
 ]
-SILENT = {"Fn": 1.25, "Pn": 1, "Fn1": 1}
-# The bottom row's left space is at the end of keymap.kbd's top row: both send bspc
-LEFT_SPACE = 4
+SILENT = {"Fn": 1, "Pn": 1, "Fn1": 1}
+# Bottom row keys that send the same as one further up: column, place in defsrc
+SAME = {0: 0, 4: 12}  # bottom left is Esc, the left space Backspace
 
 KEYS = {
     "lctl": "⌃", "rctl": "⌃", "lalt": "⌥", "ralt": "⌥", "lmet": "⌘", "rmet": "⌘", "lsft": "⇧", "rsft": "⇧",
@@ -103,7 +103,7 @@ def main():
                 if isinstance(width, str):
                     rows[-1].append({"t": width, "type": "ghost"})
                     continue
-                i = 12 if row is ROWS[3] and column == LEFT_SPACE else next(order)
+                i = SAME[column] if row is ROWS[3] and column in SAME else next(order)
                 if i in held:
                     rows[-1].append({"type": "held"})
                 elif keys[i] == "_":

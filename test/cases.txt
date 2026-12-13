@@ -50,41 +50,9 @@ Space rolled into T: a space, then t
 d:spc t:50 d:t t:20 u:spc t:40 u:t
 +Space +T -Space -T
 
-Backspace rolled into T: never Cmd+T
-d:bspc t:80 d:t t:40 u:bspc t:40 u:t
-+BSpace +T -BSpace -T
-
-Backspace held, then T: Cmd+T
-d:bspc t:300 d:t t:40 u:t t:40 u:bspc
-+LGui +T -T -LGui
-
-Backspace tapped, then held: keeps deleting
-d:bspc t:40 u:bspc t:60 d:bspc t:400 u:bspc
-+BSpace -BSpace +BSpace -BSpace
-
-Esc tapped
-d:lctl t:60 u:lctl
-+Escape -Escape
-
 Enter tapped straight after typing
 d:t t:30 u:t t:20 d:rmet t:60 u:rmet
 +T -T +Enter -Enter
-
-Lower and H: left
-d:lctl t:30 d:h t:40 u:h t:30 u:lctl
-+Left -Left
-
-Lower on the top left Esc too
-d:esc t:30 d:l t:40 u:l t:30 u:esc
-+Right -Right
-
-The third key on the bottom row is plain Cmd
-d:lmet t:30 d:c t:40 u:c t:30 u:lmet
-+LGui +C -C -LGui
-
-Lower and Space: delete
-d:lctl t:200 d:spc t:40 u:spc t:40 u:lctl
-+Delete -Delete
 
 Raise and A: 1
 d:rmet t:30 d:a t:40 u:a t:30 u:rmet
@@ -98,10 +66,42 @@ Raise and left space: Tab
 d:rmet t:200 d:bspc t:40 u:bspc t:40 u:rmet
 +Tab -Tab
 
-App switcher, B B V: Cmd held until Lower is let go
-d:lctl t:200 d:b t:40 u:b t:100 d:b t:40 u:b t:100 d:v t:40 u:v t:100 u:lctl
-+LGui +Tab -Tab +Tab -Tab +LShift +Tab -Tab -LShift -LGui -LGui -LGui
-
 Right Shift: /, and ? with Space held
 d:rsft t:40 u:rsft t:200 d:spc t:60 d:rsft t:40 u:rsft t:40 u:spc
 +Slash -Slash +RShift +Slash -Slash -RShift
+
+Esc, however long it is held
+d:esc t:400 u:esc
++Escape -Escape
+
+Backspace rolled into T: both
+d:bspc t:80 d:t t:40 u:bspc t:40 u:t
++BSpace +T -BSpace -T
+
+Backspace tapped, then held: keeps deleting
+d:bspc t:40 u:bspc t:60 d:bspc t:400 u:bspc
++BSpace -BSpace +BSpace -BSpace
+
+D held, then Backspace: Cmd+Backspace
+d:d t:100 d:bspc t:50 u:bspc t:50 u:d
++LGui +BSpace -BSpace -LGui
+
+Lower (left space held) and H, quick: left
+d:bspc t:60 d:h t:40 u:h t:30 u:bspc
++Left -Left
+
+Lower held a while, then D: next track
+d:bspc t:300 d:d t:40 u:d t:30 u:bspc
++MediaNextSong -MediaNextSong
+
+Lower and Space: delete
+d:bspc t:250 d:spc t:40 u:spc t:40 u:bspc
++Delete -Delete
+
+App switcher, B B V: Cmd held until Lower is let go
+d:bspc t:250 d:b t:40 u:b t:100 d:b t:40 u:b t:100 d:v t:40 u:v t:100 u:bspc
++LGui +Tab -Tab +Tab -Tab +LShift +Tab -Tab -LShift -LGui -LGui -LGui
+
+The third key on the bottom row is plain Cmd
+d:lmet t:30 d:c t:40 u:c t:30 u:lmet
++LGui +C -C -LGui

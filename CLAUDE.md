@@ -5,7 +5,7 @@ how to install, change and apply it. Keep its tables in step with `keymap.kbd`.
 
 ## Changing the keymap
 
-1. Edit `keymap.kbd`. Every `deflayer` has the same 43 keys as `defsrc`, in the
+1. Edit `keymap.kbd`. Every `deflayer` has the same 42 keys as `defsrc`, in the
    same places; keep the columns lined up.
 2. `./vortex test` plays `test/cases.txt` through kanata's simulator (no
    keyboard needed). If the change is meant to alter a case, alter the case;
@@ -22,8 +22,9 @@ how to install, change and apply it. Keep its tables in step with `keymap.kbd`.
 
 The keymap it follows is `config/keymap.dtsi` in russwinch/zmk-config (a ZMK
 keymap, its Mac layer). Nothing keeps the two in step: if asked to match the
-splits, compare them key by key. Its `hml`/`hmr`, `ts`, `&mt` and `&lt` are
-`hrm`, `sft`, `bsp` and `low`/`rai` here. Left out on purpose: its Windows and
+splits, compare them key by key. Its `hml`/`hmr`, `ts` and Raise's `&lt` are
+`hrm`, `sft` and `rai` here. Lower is on Backspace (`low`), not Esc, and there is
+no Cmd on a thumb. Left out on purpose: its Windows and
 Config layers.
 
 ## The keyboard
@@ -38,18 +39,23 @@ Config layers.
   Cmd, right Alt, nothing, right Ctrl. Row above, right of `.`: right Shift,
   nothing. Some of that was programmed into it earlier.
 - The silent three are Fn, Pn and Fn1, handled inside the keyboard. No software
-  on the Mac can see them.
-- Since that test the user has swapped Fn (it was just left of the spaces) with
-  the bottom left key, on the keyboard: hold Fn + left Shift about 5 seconds
-  until a light between the spaces blinks, then press the key to trade with. So
-  Fn is now bottom left. Only one of Fn and Pn can be moved at a time. Whether
-  the key left of the spaces now sends Esc or left Ctrl wasn't checked: keep
-  `esc` and `lctl` both `@low` until it is.
+  on the Mac can see them. Fn is the one just left of the spaces; with H J K L it
+  gives arrows, programmed into the keyboard, which is easily taken for Lower.
+- Don't move Fn (hold Fn + left Shift, then the key to trade with): it works,
+  but this keyboard forgets it when unplugged. That is why Lower is on the left
+  space. The user decided to leave Fn alone.
+- Bottom left and top left both send Esc, and the left space and top right both
+  Backspace: the Mac can't tell either pair apart, so they always do the same.
+- Keys can hold shortcuts programmed into the keyboard long ago, and kanata then
+  remaps the pieces: top left, it seems, sent right Alt and `-` (a long dash), which came
+  out as volume down and `-`. The user put Esc back on it. If a key does two odd
+  things at once, suspect this. To reprogram one: Fn + right Ctrl (right space
+  light blue), the key, what it should send, Pn, Fn + right Ctrl.
 - Vortex's other firmware (MPC, the web layout editor) isn't an improvement: it
   fixes Fn just right of the spaces, which is Enter/Raise here, wipes the
   keyboard's own programming, and needs Windows.
 - It has 4 layers of its own: Fn+M the default (no light under the left space),
-  Fn+`,` Fn+`.` Fn+right Shift the programmable ones (red, green, blue). Holding
+  Fn+`,` Fn+`.` Fn+right Shift the programmable ones (red, green, blue). The user's is red. Holding
   Fn+R 5 seconds wipes the layer it is on, and both Alts all of them.
 - It calls itself "USB-HID Keyboard", and so may other cheap keyboards, which
   would be remapped too (`macos-dev-names-include`).
