@@ -30,10 +30,10 @@
 ;; bottom rows are Fn, Pn and Fn1, which send nothing. Every layer below has the
 ;; same keys in the same places.
 (defsrc
-  esc  q    w    e    r    t    y    u    i    o    p    del  bspc
-  tab  a    s    d    f    g    h    j    k    l    ;    ret
-  lsft z    x    c    v    b    n    m    ,    .    rsft
-  lctl lalt lmet           spc            rmet ralt      rctl
+  esc        q          w          e          r          t          y          u          i          o          p          del        bspc
+  tab        a          s          d          f          g          h          j          k          l          ;          ret
+  lsft       z          x          c          v          b          n          m          ,          .          rsft
+  lctl       lalt       lmet                             spc                   rmet       ralt                  rctl
 )
 
 ;; Cmd for the app switcher, held from its first Tab until Lower is let go
@@ -82,26 +82,26 @@
 
 ;; Mac: QWERTY, home-row mods Ctrl Alt Cmd Shift | Shift Cmd Alt Ctrl
 (deflayer base
-  @low q    w    e    r    t    y    u    i    o    p    del  @bsp
-  tab  @ha  @hs  @hd  @hf  g    h    @hj  @hk  @hl  @h;  @ent
-  lsft z    x    c    v    b    n    m    ,    .    /
-  @low mute @low           @sft           @rai vold      volu
+  @low       q          w          e          r          t          y          u          i          o          p          del        @bsp
+  tab        @ha        @hs        @hd        @hf        g          h          @hj        @hk        @hl        @h;        @ent
+  lsft       z          x          c          v          b          n          m          ,          .          /
+  @low       mute       @low                             @sft                  @rai       vold                  volu
 )
 
 ;; In the layers: _ the key below, XX nothing, S- Shift, C- Ctrl, A- Alt, M- Cmd.
 
 ;; Lower: lock, media, tabs, desktops, screenshots, Mission Control, app switcher | arrows, symbols
 (deflayer lower
-  _    C-M-q XX    C-down M-A-left M-A-right S-=  -    S--  S-\  \    _    _
-  _    prev  pp    next   C-left   C-right   left down up   rght '    _
-  _    M-S-3 M-C-S-4 C-up @pap     @nap      XX   XX   A-3  =    S-'
-  _    _     _             del            _    _         _
+  _          C-M-q      XX         C-down     M-A-left   M-A-right  S-=        -          S--        S-\        \          _          _
+  _          prev       pp         next       C-left     C-right    left       down       up         rght       '          _
+  _          M-S-3      M-C-S-4    C-up       @pap       @nap       XX         XX         A-3        =          S-'
+  _          _          _                                del                   _          _                     _
 )
 
 ;; Raise: shifted numbers, numbers, brackets
 (deflayer raise
-  _    S-1  S-2  S-3  S-4  S-5  S-6  S-7  S-8  S-9  S-0  _    tab
-  _    1    2    3    4    5    6    7    8    9    0    _
-  _    S-grv grv S-9  S-[  [    ]    S-]  S-0  .    ret
-  _    _    _              _              _    _         _
+  _          S-1        S-2        S-3        S-4        S-5        S-6        S-7        S-8        S-9        S-0        _          tab
+  _          1          2          3          4          5          6          7          8          9          0          _
+  _          S-grv      grv        S-9        S-[        [          ]          S-]        S-0        .          ret
+  _          _          _                                _                     _          _                     _
 )

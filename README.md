@@ -18,7 +18,8 @@ for each thing macOS wants you to allow, and waits until you have:
 2. **kanata**, in Privacy & Security > Input Monitoring
 3. **kanata**, in Privacy & Security > Accessibility (not the Accessibility in the sidebar)
 
-If kanata isn't in a list, drag it there from the Finder window that opens.
+If kanata isn't in a list, drag it there from the Finder window that opens. If
+you stop part way, `./vortex allow` opens the lists again.
 After that it starts with the Mac, with no password. On a company's Mac, ask
 before installing: it reads and sends keystrokes.
 

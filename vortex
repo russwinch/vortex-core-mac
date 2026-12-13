@@ -33,7 +33,7 @@ stays_up() {
   for i in 1 2 3 4 5 6 7 8; do sleep 1; [ "$(pid)" = "$p" ] || return 1; done
 }
 
-last_error() { sed $'s/\x1b\\[[0-9;]*m//g' "$LOG" 2>/dev/null | grep -E 'ERROR|Error|help:' | tail -3; }
+last_error() { sed $'s/\x1b\\[[0-9;]*m//g' "$LOG" 2>/dev/null | grep ERROR | tail -1; }
 
 fetch() { # url, sha256, file
   curl -fsSL -o "$3" "$1" || die "could not download $1"
@@ -55,7 +55,7 @@ args() { echo '<key>ProgramArguments</key><array>'; local a; for a; do echo "<st
 unload() { local j; for j in reload kanata helper; do sudo launchctl bootout "system/$JOB.$j" 2>/dev/null; done; }
 
 install() {
-  local arch tmp v i wait_for asked=
+  local arch tmp v i
   [ "$(id -u)" != 0 ] || die "run it without sudo; it asks for your password itself"
   case "$(uname -m)" in arm64) arch=arm64;; *) arch=x64;; esac
   [ ! -d "/Applications/Karabiner-Elements.app" ] ||
@@ -106,23 +106,29 @@ install() {
   job reload "$(args /bin/launchctl kickstart -k "system/$JOB.kanata")" \
     "<key>WatchPaths</key><array><string>$CONF</string></array><key>ThrottleInterval</key><integer>2</integer>"
 
-  for i in $(seq 1 60); do
-    stays_up && { say "Working. Hold the key just right of the spaces and press A S D: 123."; return; }
+  allow
+}
+
+# Waits for the two permissions, opening the list each is in.
+allow() {
+  local want name asked=; installed
+  until stays_up; do
     case "$(last_error)" in
-      *"Input Monitoring"*) wait_for=ListenEvent; v="Input Monitoring";;
-      *Accessibility*) wait_for=Accessibility; v="Accessibility";;
+      *"Input Monitoring"*) want=ListenEvent; name="Input Monitoring";;
+      *Accessibility*) want=Accessibility; name="Accessibility";;
       *) sleep 2; continue;;
     esac
-    if [ "$asked" != "$wait_for" ]; then
-      asked=$wait_for
-      say "Switch kanata on in the list that has opened: Privacy & Security > $v"
+    if [ "$asked" != "$want" ]; then
+      asked=$want
+      say "Switch kanata on in the list that has opened: Privacy & Security > $name"
       echo "    Not in it? Drag the kanata file there from the Finder window, or press +."
       echo "    An older kanata already in it? Remove that with -, then add this one."
-      open -R "$BIN"; open "$PRIVACY$wait_for"
+      echo "    Waiting until you have. Ctrl+C to leave it for later (./vortex allow)."
+      open -R "$BIN"; sleep 1; open "$PRIVACY$want"
     fi
     sleep 2
   done
-  last_error; die "it is not running yet. Once the permissions are on it starts by itself; ./vortex status says"
+  say "Working. Hold the key just right of the spaces and press A S D: 123."
 }
 
 apply() {
@@ -169,6 +175,7 @@ uninstall() {
 
 case "${1:-}" in
   install) install;;
+  allow) allow;;
   apply) apply;;
   watch) watch;;
   update) git pull --ff-only && exec ./vortex apply;;
@@ -178,6 +185,7 @@ case "${1:-}" in
   uninstall) uninstall;;
   *) cat <<'H'
 ./vortex install     set this Mac up (also after a kanata version change)
+./vortex allow       open the two permission lists again, and wait for them
 ./vortex apply       check keymap.kbd and start using it
 ./vortex watch       apply it each time it is saved
 ./vortex update      fetch the latest keymap from GitHub and apply it
